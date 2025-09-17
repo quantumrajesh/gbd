@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 shadow-glass;
+  }
+  
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl shadow-glass-lg;
+    backdrop-filter: blur(16px) saturate(180%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  }
+  
+  .glass-strong {
+    @apply bg-white/15 backdrop-blur-xl border border-white/25 rounded-3xl shadow-glass-xl;
+    backdrop-filter: blur(20px) saturate(200%);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+  }
+  
+  .glass-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .glass-hover:hover {
+    @apply bg-white/20 shadow-glass-xl;
+    backdrop-filter: blur(24px) saturate(250%);
+    transform: translateY(-2px);
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .text-gradient-hover:hover {
+    @apply bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent;
+  }
+  
+  .btn-glass {
+    @apply glass-card px-6 py-3 font-semibold text-white transition-all duration-300;
+  }
+  
+  .btn-glass:hover {
+    @apply shadow-glow scale-105;
+  }
+  
+  .btn-gradient {
+    @apply bg-gradient-primary text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300;
+  }
+  
+  .btn-gradient:hover {
+    @apply shadow-glow-lg scale-105;
+    box-shadow: 0 20px 40px rgba(168, 85, 247, 0.4);
+  }
+  
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .glow-on-hover {
+    transition: all 0.3s ease;
+  }
+  
+  .glow-on-hover:hover {
+    @apply shadow-glow;
+  }
+}
